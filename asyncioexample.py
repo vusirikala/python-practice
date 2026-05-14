@@ -9,6 +9,14 @@
 # The tradeoff is that you need to use async, await syntax.
 # Asyncio is good for webscraping, API calls, and any scenario where you are waiting for network or I/O.
 
+
+# Threading is good for Blocking libraries — the bottleneck is that the library itself is synchronous. 
+# You need a real OS thread so the blocking call releases the GIL and lets other threads run. 
+# asyncio's single thread can't help you here.
+
+# Asyncio is good for High-concurrency I/O — the bottleneck is the sheer number of simultaneous waits (sockets, timers). 
+# OS threads are too heavy to create one per connection. asyncio's event loop tracks all those waits for pennies.
+
 import asyncio
 import time
 
